@@ -1,33 +1,33 @@
 <section 
   x-data="countdownTimer('2026-09-05T10:00:00+07:00')" 
   x-init="startTimer()"
-  class="py-12 px-6 bg-gradient-to-b from-ivory via-blush-soft to-ivory text-center scroll-reveal"
+  class="py-16 px-6 bg-ivory text-center scroll-reveal relative overflow-hidden"
 >
-  <div class="max-w-xs mx-auto">
-    <p class="font-korean text-xs text-rose-gold tracking-widest uppercase mb-1">Save The Date</p>
-    <h2 class="font-display text-2xl font-bold text-charcoal mb-6">Menuju Hari Bahagia</h2>
+  <div class="max-w-xs mx-auto relative z-10">
+    <p class="font-korean text-xs text-rose-dark tracking-[0.25em] uppercase mb-1 font-bold">SAVE THE DATE</p>
+    <h2 class="font-display text-3xl font-bold text-charcoal mb-6">Menuju Hari Bahagia</h2>
 
-    <!-- Countdown Timer Boxes -->
-    <div class="grid grid-cols-4 gap-2 text-center my-6">
-      <div class="p-3 rounded-xl glass-card border border-champagne/40 shadow-sm">
-        <span x-text="days" class="font-display font-bold text-2xl text-rose-gold block">00</span>
-        <span class="text-[10px] text-charcoal/70 uppercase tracking-wider font-medium">Hari</span>
+    <!-- Countdown Timer Cards Grid -->
+    <div class="grid grid-cols-4 gap-2.5 text-center my-6">
+      <div class="p-3.5 rounded-2xl luxe-paper-card border border-champagne/50 shadow-md">
+        <span x-text="days" class="font-display font-bold text-3xl text-rose-dark block">00</span>
+        <span class="text-[10px] text-charcoal/70 uppercase tracking-widest font-bold mt-1 block">Hari</span>
       </div>
-      <div class="p-3 rounded-xl glass-card border border-champagne/40 shadow-sm">
-        <span x-text="hours" class="font-display font-bold text-2xl text-rose-gold block">00</span>
-        <span class="text-[10px] text-charcoal/70 uppercase tracking-wider font-medium">Jam</span>
+      <div class="p-3.5 rounded-2xl luxe-paper-card border border-champagne/50 shadow-md">
+        <span x-text="hours" class="font-display font-bold text-3xl text-rose-dark block">00</span>
+        <span class="text-[10px] text-charcoal/70 uppercase tracking-widest font-bold mt-1 block">Jam</span>
       </div>
-      <div class="p-3 rounded-xl glass-card border border-champagne/40 shadow-sm">
-        <span x-text="minutes" class="font-display font-bold text-2xl text-rose-gold block">00</span>
-        <span class="text-[10px] text-charcoal/70 uppercase tracking-wider font-medium">Menit</span>
+      <div class="p-3.5 rounded-2xl luxe-paper-card border border-champagne/50 shadow-md">
+        <span x-text="minutes" class="font-display font-bold text-3xl text-rose-dark block">00</span>
+        <span class="text-[10px] text-charcoal/70 uppercase tracking-widest font-bold mt-1 block">Menit</span>
       </div>
-      <div class="p-3 rounded-xl glass-card border border-champagne/40 shadow-sm">
-        <span x-text="seconds" class="font-display font-bold text-2xl text-rose-gold block">00</span>
-        <span class="text-[10px] text-charcoal/70 uppercase tracking-wider font-medium">Detik</span>
+      <div class="p-3.5 rounded-2xl luxe-paper-card border border-champagne/50 shadow-md">
+        <span x-text="seconds" class="font-display font-bold text-3xl text-rose-dark block">00</span>
+        <span class="text-[10px] text-charcoal/70 uppercase tracking-widest font-bold mt-1 block">Detik</span>
       </div>
     </div>
 
-    <p class="text-xs text-charcoal/60 italic mt-4">Sabtu, 05 September 2026</p>
+    <p class="text-xs text-charcoal/80 font-semibold italic mt-4">Sabtu, 05 September 2026</p>
   </div>
 </section>
 

@@ -4,41 +4,46 @@
 >
   <div class="max-w-xs mx-auto space-y-6 relative z-10">
     <div>
-      <p class="font-korean text-xs text-rose-dark tracking-[0.2em] uppercase mb-1">Wedding Gift</p>
+      <p class="font-korean text-xs text-rose-dark tracking-[0.25em] uppercase mb-1 font-bold">WEDDING GIFT</p>
       <h2 class="font-display font-bold text-3xl text-charcoal">Tanda Kasih &amp; Amplop Digital</h2>
       <div class="korean-divider">
         <span class="text-rose-gold text-sm">🎁</span>
       </div>
-      <p class="text-xs text-charcoal/70 leading-relaxed mt-2">
+      <p class="text-xs text-charcoal/70 leading-relaxed mt-2 font-medium">
         Kehadiran Anda merupakan sebuah doa serta rasa syukur bagi kami, namun jika memberi adalah bentuk doa &amp; cinta kasih bagi Anda, Anda dapat memberi kado secara cashless:
       </p>
     </div>
 
-    <!-- BRI Bank Card (High Contrast) -->
-    <div class="p-6 rounded-3xl bg-white border-2 border-champagne/40 shadow-xl text-left relative overflow-hidden card-interactive">
+    <!-- BRI Bank Card (High Contrast Gold Foil Single Line Edition) -->
+    <div class="p-6 rounded-3xl bg-white border border-champagne/50 shadow-xl text-left relative overflow-hidden card-interactive">
       <div class="flex items-center justify-between mb-4">
         <img src="{{ asset('images/bri-rekening.png') }}" alt="Bank BRI" class="h-7 object-contain">
-        <span class="text-[10px] font-bold tracking-wider px-3 py-1 rounded-full bg-rose-dark text-white uppercase shadow-sm">
+        <span class="text-[10px] font-bold tracking-widest px-3 py-1 rounded-full bg-[#8E4450] text-white uppercase shadow-sm">
           TRANSFER BANK
         </span>
       </div>
 
-      <p class="text-[11px] text-charcoal/70 uppercase tracking-widest font-bold mb-1">Nomor Rekening:</p>
+      <p class="text-[10px] text-charcoal/60 uppercase tracking-widest font-bold mb-1.5">Nomor Rekening BRI:</p>
       
-      <!-- High Contrast Bold Dark Number -->
-      <div class="p-3 rounded-2xl bg-ivory border border-champagne/30 text-center my-2 shadow-inner">
-        <p class="font-mono font-bold text-2xl text-[#161824] tracking-widest">
-          1077-0100-2419-532
+      <!-- Single Line Symmetric Dark Box with Gold Foil Number -->
+      <div class="py-3.5 px-2 rounded-2xl bg-[#1C1E2A] border-2 border-champagne/70 text-center my-3 shadow-xl relative overflow-hidden flex items-center justify-center">
+        <!-- Subtle Glow Filter -->
+        <div class="absolute inset-0 bg-gradient-to-r from-rose-gold/10 via-gold-accent/20 to-rose-gold/10 pointer-events-none"></div>
+
+        <p class="font-display font-bold text-lg sm:text-xl tracking-wider text-gold-foil drop-shadow-md whitespace-nowrap">
+          1077 – 0100 – 2419 – 532
         </p>
       </div>
 
-      <p class="text-xs text-rose-dark font-bold mt-2 text-center">a.n. Nenden Alfaini Sholihah</p>
+      <p class="text-xs text-rose-dark font-bold mt-2 text-center flex items-center justify-center gap-1">
+        <span>a.n.</span> <strong class="text-charcoal font-extrabold text-sm">Nenden Alfaini Sholihah</strong>
+      </p>
 
       <button 
         @click="navigator.clipboard.writeText('107701002419532'); copiedBank = true; setTimeout(() => copiedBank = false, 3000)"
-        class="mt-5 w-full py-3.5 px-4 rounded-full bg-rose-dark hover:bg-rose-gold text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95 border border-rose-dark"
+        class="mt-5 w-full py-3.5 px-4 rounded-full bg-[#8E4450] hover:bg-[#6A323C] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95 border border-[#8E4450] cursor-pointer"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-champagne-light" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
         </svg>
         <span x-text="copiedBank ? '✓ Berhasil Disalin!' : 'Salin No. Rekening BRI'"></span>
@@ -47,7 +52,7 @@
 
     <!-- Physical Gift Address Card -->
     <div class="p-5 rounded-3xl bg-white border border-champagne/40 text-left shadow-md">
-      <p class="text-xs font-semibold text-charcoal flex items-center gap-1.5 mb-1.5">
+      <p class="text-xs font-bold text-charcoal flex items-center gap-1.5 mb-1.5">
         📦 <strong>Kirim Kado Fisik / Hadiah:</strong>
       </p>
       <p class="text-xs text-charcoal/80 leading-relaxed font-medium">

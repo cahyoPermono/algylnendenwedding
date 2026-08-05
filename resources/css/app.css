@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   🌸 KOREAN HIGH-END BRIDAL & QUIET LUXURY DESIGN SYSTEM
+   🌸 KOREAN HIGH-END EDITORIAL BRIDAL DESIGN SYSTEM (LUXE EDITION)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;600;700&display=swap');
 
 @theme {
-  --color-ivory: #FFFBF7;
-  --color-blush: #FDE8E9;
-  --color-blush-soft: #FFF5F6;
-  --color-rose-gold: #C47B85;
-  --color-rose-dark: #A35863;
-  --color-champagne: #D8AA78;
-  --color-champagne-light: #F9EFE3;
-  --color-gold-accent: #D4AF37;
-  --color-charcoal: #232123;
-  --color-deep-navy: #121420;
-  --color-navy-card: #1C1F32;
+  --color-ivory: #FAF5F0;
+  --color-ivory-warm: #F4EBE2;
+  --color-blush: #F7DCDD;
+  --color-blush-soft: #FAF0F1;
+  --color-rose-gold: #B66B77;
+  --color-rose-dark: #8E4450;
+  --color-champagne: #CFA16D;
+  --color-champagne-light: #F6EAD9;
+  --color-gold-accent: #C89D32;
+  --color-charcoal: #1C1E2A;
+  --color-deep-navy: #0D0F19;
 
   --font-display: 'Cormorant Garamond', serif;
   --font-korean: 'Noto Serif KR', serif;
@@ -27,7 +27,7 @@
 
 body {
   font-family: var(--font-body);
-  background-color: #121420;
+  background-color: #0D0F19;
   color: var(--color-charcoal);
   overflow-x: hidden;
   margin: 0;
@@ -37,71 +37,81 @@ body {
 
 /* Luxury Foil Text Effect */
 .text-gold-foil {
-  background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+  background: linear-gradient(135deg, #B8860B 0%, #D4AF37 30%, #FFF8DC 50%, #C5A059 75%, #8B6508 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+  filter: drop-shadow(0 1px 2px rgba(184, 134, 11, 0.2));
 }
 
 .text-rose-foil {
-  background: linear-gradient(135deg, #E6A2AC 0%, #FFF0F2 30%, #C47B85 60%, #8E4450 100%);
+  background: linear-gradient(135deg, #C47B85 0%, #FAF0F1 40%, #8E4450 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Pressed Paper Card (Luxe Inside Card) */
+.luxe-paper-card {
+  background: #FFFFFF;
+  border-radius: 28px;
+  border: 1px solid rgba(207, 161, 109, 0.35);
+  box-shadow: 0 16px 40px rgba(142, 68, 80, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+  position: relative;
+}
+
+.luxe-paper-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 24px;
+  border: 1px dashed rgba(207, 161, 109, 0.25);
+  pointer-events: none;
 }
 
 /* Glassmorphism Frosted Panel */
 .luxury-glass-panel {
-  background: rgba(255, 251, 247, 0.78);
+  background: rgba(250, 245, 240, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(216, 170, 120, 0.35);
-  box-shadow: 0 20px 50px rgba(163, 88, 99, 0.12), inset 0 0 15px rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(207, 161, 109, 0.4);
+  box-shadow: 0 20px 50px rgba(142, 68, 80, 0.12);
 }
 
-/* Wax Seal Button Effect */
-.wax-seal-btn {
-  position: relative;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #D88B96 0%, #A35863 70%, #7A3B45 100%);
-  box-shadow: 0 8px 25px rgba(163, 88, 99, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.4);
-  border: 3px solid #E6A2AC;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+/* Metallic Shimmer Button */
+.btn-gold-shimmer {
+  background: linear-gradient(135deg, #8E4450 0%, #B66B77 40%, #CFA16D 70%, #8E4450 100%);
+  background-size: 200% auto;
+  color: #FFFFFF;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 25px rgba(142, 68, 80, 0.35);
 }
 
-.wax-seal-btn:hover {
-  transform: scale(1.1) rotate(5deg);
+.btn-gold-shimmer:hover {
+  background-position: right center;
+  box-shadow: 0 12px 30px rgba(142, 68, 80, 0.5);
+  transform: translateY(-2px);
 }
 
-/* Shimmer Border */
-.border-shimmer {
-  position: relative;
+/* Royal Arch Frame Container */
+.arch-frame {
+  border-top-left-radius: 130px;
+  border-top-right-radius: 130px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
 }
 
-.border-shimmer::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, #D8AA78, transparent, #C47B85);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-/* Editorial Spacing & Text */
+/* Typography Utility Classes */
 .font-display { font-family: 'Cormorant Garamond', serif; }
 .font-korean { font-family: 'Noto Serif KR', serif; }
 .font-arabic { font-family: 'Amiri', serif; }
 
-/* Sparkle Particle Overlay */
-.sparkle-bg {
-  background-image: radial-gradient(rgba(216, 170, 120, 0.15) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF5F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #B66B77;
+  border-radius: 3px;
 }
