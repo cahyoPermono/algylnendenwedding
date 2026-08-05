@@ -8,7 +8,6 @@ use App\Models\Wish;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage;
 
 class DashboardController extends Controller
 {
@@ -45,24 +44,31 @@ class DashboardController extends Controller
         // Wishes for moderation
         $wishes = Wish::latest()->paginate(20);
 
-        // Photo settings map
-        $photoKeys = [
+        // Photo settings map (Primary Photos)
+        $primaryPhotoKeys = [
             'cover_hero' => 'Foto Cover Utama (Opening Gate)',
             'nenden_profile' => 'Foto Profil Nenden (Mempelai Wanita)',
             'algyl_profile' => 'Foto Profil Algyl (Mempelai Pria)',
             'couple_illustration' => 'Foto Ilustrasi 2 Sejoli (Section Utama)',
         ];
 
-        for ($i = 1; $i <= 13; $i++) {
-            $photoKeys["gallery_{$i}"] = "Galeri Foto #{$i}";
-        }
-
         $photos = [];
-        foreach ($photoKeys as $key => $label) {
+        foreach ($primaryPhotoKeys as $key => $label) {
             $photos[$key] = [
                 'label' => $label,
                 'url' => Setting::get($key, $this->getDefaultPhotoUrl($key)),
             ];
+        }
+
+        // Dynamic Gallery Photos List
+        $galleryJson = Setting::get('gallery_list');
+        if ($galleryJson) {
+            $galleryPhotos = json_decode($galleryJson, true);
+        } else {
+            $galleryPhotos = [];
+            for ($i = 1; $i <= 13; $i++) {
+                $galleryPhotos[] = "/images/gallery/gallery-{$i}.jpeg";
+            }
         }
 
         return view('admin.dashboard', compact(
@@ -75,6 +81,7 @@ class DashboardController extends Controller
             'guests',
             'wishes',
             'photos',
+            'galleryPhotos',
             'search',
             'category',
             'status'
@@ -90,12 +97,10 @@ class DashboardController extends Controller
         }
 
         $request->validate([
-            'photo_file' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240', // max 10MB
+            'photo_file' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
         ]);
 
         $file = $request->file('photo_file');
-        
-        // Save into public/uploads
         $filename = $photoField . '_' . time() . '.' . $file->getClientOriginalExtension();
         $file->move(public_path('uploads'), $filename);
         $urlPath = '/uploads/' . $filename;
@@ -103,6 +108,56 @@ class DashboardController extends Controller
         Setting::set($photoField, $urlPath);
 
         return back()->with('success', "Foto untuk '{$photoField}' berhasil diperbarui!");
+    }
+
+    public function addGalleryPhoto(Request $request)
+    {
+        $request->validate([
+            'photo_file' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
+        ]);
+
+        $file = $request->file('photo_file');
+        $filename = 'gallery_' . time() . '_' . rand(100, 999) . '.' . $file->getClientOriginalExtension();
+        $file->move(public_path('uploads'), $filename);
+        $urlPath = '/uploads/' . $filename;
+
+        $galleryJson = Setting::get('gallery_list');
+        $galleryPhotos = $galleryJson ? json_decode($galleryJson, true) : [];
+        if (empty($galleryPhotos)) {
+            for ($i = 1; $i <= 13; $i++) {
+                $galleryPhotos[] = "/images/gallery/gallery-{$i}.jpeg";
+            }
+        }
+
+        $galleryPhotos[] = $urlPath;
+        Setting::set('gallery_list', json_encode(array_values($galleryPhotos)));
+
+        return back()->with('success', 'Foto galeri baru berhasil ditambahkan!');
+    }
+
+    public function deleteGalleryPhoto(Request $request)
+    {
+        $index = (int) $request->input('index');
+        $galleryJson = Setting::get('gallery_list');
+
+        $galleryPhotos = $galleryJson ? json_decode($galleryJson, true) : [];
+        if (empty($galleryPhotos)) {
+            for ($i = 1; $i <= 13; $i++) {
+                $galleryPhotos[] = "/images/gallery/gallery-{$i}.jpeg";
+            }
+        }
+
+        if (count($galleryPhotos) <= 2) {
+            return back()->with('error', 'Foto galeri tidak boleh kurang dari 2 foto (minimal 2 foto).');
+        }
+
+        if (isset($galleryPhotos[$index])) {
+            array_splice($galleryPhotos, $index, 1);
+            Setting::set('gallery_list', json_encode(array_values($galleryPhotos)));
+            return back()->with('success', 'Foto galeri berhasil dihapus!');
+        }
+
+        return back()->with('error', 'Foto galeri tidak ditemukan.');
     }
 
     private function getDefaultPhotoUrl($key)
@@ -117,10 +172,6 @@ class DashboardController extends Controller
             case 'couple_illustration':
                 return '/images/couple/couple-illustration.png';
             default:
-                if (str_starts_with($key, 'gallery_')) {
-                    $num = str_replace('gallery_', '', $key);
-                    return "/images/gallery/gallery-{$num}.jpeg";
-                }
                 return '/images/couple/cover-hero.jpeg';
         }
     }

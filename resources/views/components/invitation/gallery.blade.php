@@ -1,5 +1,14 @@
 @props(['photos' => []])
 
+@php
+  $galleryList = $photos['gallery_list'] ?? [];
+  if (empty($galleryList)) {
+    for ($i = 1; $i <= 13; $i++) {
+      $galleryList[] = asset("images/gallery/gallery-{$i}.jpeg");
+    }
+  }
+@endphp
+
 <section x-data="{ activeImg: null, currentIndex: 1 }" class="py-16 px-4 bg-ivory scroll-reveal relative">
   <div class="max-w-xs sm:max-w-sm mx-auto text-center relative z-10">
     <p class="font-korean text-xs text-rose-dark tracking-[0.2em] uppercase mb-1">Our Moments</p>
@@ -8,29 +17,26 @@
       &ldquo;Kami bersyukur, dipertemukan Allah di waktu terbaik, kini kami menanti hari istimewa kami.&rdquo;
     </p>
 
-    <!-- Masonry Grid with Hover Cards -->
+    <!-- Dynamic Masonry Grid -->
     <div class="grid grid-cols-2 gap-3">
-      @for($i = 1; $i <= 13; $i++)
-        @php 
-          $photoUrl = $photos["gallery_{$i}"] ?? asset("images/gallery/gallery-{$i}.jpeg"); 
-        @endphp
+      @foreach($galleryList as $index => $photoUrl)
         <div 
-          @click="activeImg = '{{ $photoUrl }}'; currentIndex = {{ $i }}"
+          @click="activeImg = '{{ $photoUrl }}'; currentIndex = {{ $index + 1 }}"
           class="relative overflow-hidden rounded-2xl group cursor-pointer shadow-md border border-champagne/40 aspect-[3/4] card-interactive"
         >
           <img 
             src="{{ $photoUrl }}" 
-            alt="Nenden & Algyl Gallery {{ $i }}" 
+            alt="Nenden & Algyl Gallery {{ $index + 1 }}" 
             loading="lazy"
             class="w-full h-full object-cover transition transform duration-700 group-hover:scale-110"
           >
           <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-3">
             <span class="text-white text-[10px] font-semibold bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/30">
-              🔍 Lihat Photo #{{ $i }}
+              🔍 Lihat Photo #{{ $index + 1 }}
             </span>
           </div>
         </div>
-      @endfor
+      @endforeach
     </div>
 
     <!-- Interactive Lightbox Modal Overlay -->

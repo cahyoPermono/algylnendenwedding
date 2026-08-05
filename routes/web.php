@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [InvitationController::class, 'show'])->name('invitation');
 Route::get('/to/{slug}', [InvitationController::class, 'show'])->name('invitation.slug');
 
+// Public RSVP AJAX Submit Route
+Route::post('/api/rsvp', [InvitationController::class, 'submitRsvp'])->name('api.rsvp.submit');
+
 // Admin Authentication
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
 Route::post('/admin/login', [AuthController::class, 'login']);
@@ -29,8 +32,10 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::post('/guests/import', [DashboardController::class, 'importGuests'])->name('admin.guests.import');
     Route::get('/guests/export', [DashboardController::class, 'exportGuests'])->name('admin.guests.export');
     
-    // Photo Management
+    // Photo Management (Single & Dynamic Gallery)
     Route::post('/photos', [DashboardController::class, 'updatePhotos'])->name('admin.photos.update');
+    Route::post('/gallery/add', [DashboardController::class, 'addGalleryPhoto'])->name('admin.gallery.add');
+    Route::delete('/gallery/delete', [DashboardController::class, 'deleteGalleryPhoto'])->name('admin.gallery.delete');
 
     // Wishes Moderation
     Route::put('/wishes/{wish}/toggle', [DashboardController::class, 'toggleWish'])->name('admin.wishes.toggle');

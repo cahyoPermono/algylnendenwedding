@@ -166,35 +166,50 @@
           </div>
         </div>
 
-        <!-- Gallery Photos Section -->
+        <!-- Dynamic Gallery Photos Section (Add / Remove, Min 2) -->
         <div>
-          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-4 border-b border-white/10 pb-2">Foto Galeri Momen Pre-Wedding (13 Foto)</h4>
+          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+            <div>
+              <h4 class="text-xs font-bold text-white uppercase tracking-wider">Galeri Foto Momen Pre-Wedding</h4>
+              <p class="text-[11px] text-white/50">Bebas tambah atau kurangi foto galeri (Minimal 2 foto). Total foto saat ini: {{ count($galleryPhotos) }} foto.</p>
+            </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            @for($i = 1; $i <= 13; $i++)
-              @php $key = "gallery_{$i}"; @endphp
-              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <!-- Form Add New Gallery Photo -->
+            <form action="{{ route('admin.gallery.add') }}" method="POST" enctype="multipart/form-data" class="flex items-center gap-2">
+              @csrf
+              <input type="file" name="photo_file" accept="image/*" required class="hidden" id="add-photo-file" onchange="this.form.submit()">
+              <label for="add-photo-file" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 text-xs font-semibold border border-emerald-500/30 cursor-pointer flex items-center gap-1">
+                <span>➕ Tambah Foto Galeri Baru</span>
+              </label>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            @foreach($galleryPhotos as $index => $photoUrl)
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2 relative group">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-semibold text-white">Galeri #{{ $i }}</span>
-                  <span class="text-[9px] text-white/40 font-mono">{{ $key }}</span>
+                  <span class="text-xs font-semibold text-white">Foto #{{ $index + 1 }}</span>
+                  
+                  <!-- Delete Photo Form (min 2 guard) -->
+                  @if(count($galleryPhotos) > 2)
+                    <form action="{{ route('admin.gallery.delete') }}" method="POST" onsubmit="return confirm('Yakin hapus foto galeri #{{ $index + 1 }} ini?')">
+                      @csrf
+                      @method('DELETE')
+                      <input type="hidden" name="index" value="{{ $index }}">
+                      <button type="submit" class="text-red-400 hover:text-red-300 text-xs p-1" title="Hapus foto ini">
+                        🗑️ Hapus
+                      </button>
+                    </form>
+                  @else
+                    <span class="text-[9px] text-white/40 italic">Min 2 foto</span>
+                  @endif
                 </div>
 
                 <div class="w-full h-36 rounded-lg overflow-hidden border border-white/20 bg-black/40">
-                  <img src="{{ $photos[$key]['url'] }}" class="w-full h-full object-cover">
+                  <img src="{{ $photoUrl }}" class="w-full h-full object-cover">
                 </div>
-
-                <form action="{{ route('admin.photos.update') }}" method="POST" enctype="multipart/form-data" class="space-y-1.5 pt-1">
-                  @csrf
-                  <input type="hidden" name="photo_key" value="{{ $key }}">
-                  
-                  <input type="file" name="photo_file" accept="image/*" required class="block w-full text-[10px] text-white/70 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:font-semibold file:bg-white/20 file:text-white hover:file:bg-white/30 cursor-pointer">
-                  
-                  <button type="submit" class="w-full py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white transition">
-                    Ganti Foto #{{ $i }}
-                  </button>
-                </form>
               </div>
-            @endfor
+            @endforeach
           </div>
         </div>
 
