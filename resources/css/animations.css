@@ -1,0 +1,144 @@
+/* ==========================================================================
+   🌸 ULTRA LUXURY INTERACTION & MICRO-ANIMATIONS
+   ========================================================================== */
+
+/* Petal Container */
+#petal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  background: radial-gradient(circle, #FFB7C5 0%, #FFE4E1 70%, #FFF0F2 100%);
+  border-radius: 150% 0 150% 0;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: fall linear infinite;
+  box-shadow: 0 2px 8px rgba(255, 183, 197, 0.4);
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0.95;
+    top: -10%;
+    transform: translateX(0) rotate(0deg) scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateX(80px) rotate(180deg) scale(1.1);
+  }
+  100% {
+    opacity: 0.15;
+    top: 110%;
+    transform: translateX(-40px) rotate(360deg) scale(0.7);
+  }
+}
+
+/* Scroll Reveal with Staggered Slide Up */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Liquid Gold Glow Shimmer */
+.liquid-gold-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-gold-glow::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 246, 186, 0.35) 50%,
+    transparent 70%
+  );
+  transform: rotate(30deg);
+  animation: liquidShimmer 4s ease-in-out infinite;
+}
+
+@keyframes liquidShimmer {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  100% { transform: translateX(100%) rotate(30deg); }
+}
+
+/* Floating Music Player Button */
+.music-btn-floating {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C47B85, #D8AA78);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(196, 123, 133, 0.5);
+  z-index: 50;
+  cursor: pointer;
+  border: 2px solid #FFFBF7;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.music-btn-floating:hover {
+  transform: scale(1.12) rotate(12deg);
+  box-shadow: 0 14px 35px rgba(196, 123, 133, 0.7);
+}
+
+.music-spin {
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Korean Ornament Divider */
+.korean-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.korean-divider::before,
+.korean-divider::after {
+  content: '';
+  height: 1px;
+  width: 70px;
+  background: linear-gradient(90deg, transparent, #D8AA78, transparent);
+}
+
+/* Interactive Card Pulse Glow */
+.card-interactive {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(196, 123, 133, 0.18);
+}
